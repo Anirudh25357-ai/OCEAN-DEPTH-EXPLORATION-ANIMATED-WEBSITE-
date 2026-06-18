@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abyssal — Ocean Depth Exploration</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Ambient canvas layer -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Fixed depth gauge -->
+  <div class="depth-gauge" id="depthGauge">
+    <div class="gauge-label">DEPTH</div>
+    <div class="gauge-value" id="gaugeValue">0 m</div>
+    <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+    <div class="gauge-pressure" id="gaugePressure">1 atm</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-logo">ABYSSAL</div>
+    <ul class="nav-links">
+      <li><a href="#sunlight">Sunlight</a></li>
+      <li><a href="#twilight">Twilight</a></li>
+      <li><a href="#midnight">Midnight</a></li>
+      <li><a href="#abyssal">Abyssal</a></li>
+      <li><a href="#hadal">Hadal</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-surface-light"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">A journey into the unknown</p>
+      <h1 class="hero-title">Descend into<br/><span class="hero-accent">Earth's last frontier</span></h1>
+      <p class="hero-sub">97% of the ocean remains unexplored. Every meter downward is a step into a world older than memory.</p>
+      <a href="#sunlight" class="hero-cta">Begin the descent</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll to descend</span>
+      <div class="scroll-arrow"></div>
+    </div>
+    <!-- Surface bubbles -->
+    <div class="bubbles" id="heroBubbles"></div>
+  </section>
+
+  <!-- ZONE 1: SUNLIGHT ZONE -->
+  <section class="zone zone-sunlight" id="sunlight">
+    <div class="zone-bg-overlay"></div>
+    <div class="zone-content">
+      <div class="zone-header">
+        <span class="zone-depth-tag">0 — 200 m</span>
+        <h2 class="zone-title">Sunlight Zone</h2>
+        <p class="zone-subtitle">Epipelagic</p>
+      </div>
+      <div class="zone-body">
+        <p class="zone-desc">Light penetrates freely here. Photosynthesis thrives. This is the ocean's most familiar face — yet even here, wonders await in shafts of blue-green radiance.</p>
+        <div class="zone-stats">
+          <div class="stat">
+            <span class="stat-value">200m</span>
+            <span class="stat-label">Max depth</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">30°C</span>
+            <span class="stat-label">Surface temp</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">90%</span>
+            <span class="stat-label">Marine life lives here</span>
+          </div>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-svg" id="dolphinSvg">
+          <!-- Dolphin SVG -->
+          <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="55" rx="65" ry="22" fill="#00B4D8" opacity="0.9"/>
+            <path d="M165 55 Q185 40 195 50 Q180 60 165 58Z" fill="#00B4D8"/>
+            <path d="M40 55 Q20 35 10 45 Q25 58 40 57Z" fill="#00B4D8"/>
+            <ellipse cx="162" cy="55" rx="8" ry="5" fill="#0077B6"/>
+            <circle cx="70" cy="48" r="4" fill="#023E8A"/>
+            <path d="M100 33 Q110 15 125 28" stroke="#90E0EF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M55 70 Q65 85 80 72" fill="#0096C7" opacity="0.8"/>
+            <path d="M145 68 Q155 80 165 68" fill="#0096C7" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="creature-info">
+          <h3>Bottlenose Dolphin</h3>
+          <p>Masters of the sunlit realm — intelligent, social, and capable of diving up to 300 meters in brief excursions below.</p>
+        </div>
+      </div>
+    </div>
+    <div class="light-rays"></div>
+  </section>
+
+  <!-- ZONE 2: TWILIGHT ZONE -->
+  <section class="zone zone-twilight" id="twilight">
+    <div class="zone-bg-overlay"></div>
+    <div class="zone-content">
+      <div class="zone-header">
+        <span class="zone-depth-tag">200 — 1,000 m</span>
+        <h2 class="zone-title">Twilight Zone</h2>
+        <p class="zone-subtitle">Mesopelagic</p>
+      </div>
+      <div class="zone-body">
+        <p class="zone-desc">Faint blue twilight fades to nothing. Here pressure triples every 10 meters, and creatures perform the ocean's greatest daily migration — rising to feed at night, sinking at dawn.</p>
+        <div class="zone-stats">
+          <div class="stat">
+            <span class="stat-value">1,000m</span>
+            <span class="stat-label">Zone boundary</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">4°C</span>
+            <span class="stat-label">Temperature</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">100 atm</span>
+            <span class="stat-label">Pressure</span>
+          </div>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-svg" id="squidSvg">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.9">
+              <!-- Mantle -->
+              <ellipse cx="100" cy="50" rx="30" ry="45" fill="#9B5DE5" opacity="0.85"/>
+              <!-- Fins -->
+              <path d="M70 30 Q50 20 60 45 Q70 40 70 30Z" fill="#7B2FBE" opacity="0.8"/>
+              <path d="M130 30 Q150 20 140 45 Q130 40 130 30Z" fill="#7B2FBE" opacity="0.8"/>
+              <!-- Head -->
+              <ellipse cx="100" cy="85" rx="22" ry="16" fill="#9B5DE5"/>
+              <!-- Eyes -->
+              <circle cx="90" cy="82" r="6" fill="#F8F8FF"/>
+              <circle cx="110" cy="82" r="6" fill="#F8F8FF"/>
+              <circle cx="91" cy="83" r="3.5" fill="#1a0030"/>
+              <circle cx="111" cy="83" r="3.5" fill="#1a0030"/>
+              <!-- Tentacles -->
+              <path d="M85 100 Q80 115 75 118" stroke="#C77DFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M90 102 Q87 118 84 122" stroke="#C77DFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M100 103 Q100 120 100 124" stroke="#C77DFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M110 102 Q113 118 116 122" stroke="#C77DFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M115 100 Q120 115 125 118" stroke="#C77DFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Bioluminescence -->
+              <ellipse cx="100" cy="50" rx="12" ry="18" fill="#E0AAFF" opacity="0.3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="creature-info">
+          <h3>Humboldt Squid</h3>
+          <p>Bioluminescent hunters that flash red-white signals to confuse prey. They congregate in huge shoals at twilight depths, creating living light shows in the dark.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE 3: MIDNIGHT ZONE -->
+  <section class="zone zone-midnight" id="midnight">
+    <div class="zone-bg-overlay"></div>
+    <div class="zone-content">
+      <div class="zone-header">
+        <span class="zone-depth-tag">1,000 — 4,000 m</span>
+        <h2 class="zone-title">Midnight Zone</h2>
+        <p class="zone-subtitle">Bathypelagic</p>
+      </div>
+      <div class="zone-body">
+        <p class="zone-desc">Total, permanent darkness. No photosynthesis. No sunlight — ever. Life here invents its own light and evolves extraordinary strategies to find food in the void.</p>
+        <div class="zone-stats">
+          <div class="stat">
+            <span class="stat-value">4,000m</span>
+            <span class="stat-label">Zone boundary</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">2°C</span>
+            <span class="stat-label">Temperature</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">400 atm</span>
+            <span class="stat-label">Pressure</span>
+          </div>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-svg" id="anglerSvg">
+          <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- Body -->
+            <ellipse cx="110" cy="75" rx="60" ry="38" fill="#1a1a2e" stroke="#4a4e69" stroke-width="1.5"/>
+            <!-- Mouth -->
+            <path d="M55 75 Q65 95 90 85 Q100 80 110 75" fill="#0d0d1a" stroke="#4a4e69" stroke-width="1"/>
+            <!-- Teeth -->
+            <line x1="62" y1="78" x2="65" y2="90" stroke="#e0e0e0" stroke-width="2"/>
+            <line x1="72" y1="82" x2="74" y2="93" stroke="#e0e0e0" stroke-width="2"/>
+            <line x1="82" y1="84" x2="83" y2="93" stroke="#e0e0e0" stroke-width="2"/>
+            <!-- Eye -->
+            <circle cx="80" cy="65" r="12" fill="#ffffff" opacity="0.9"/>
+            <circle cx="82" cy="66" r="7" fill="#000010"/>
+            <circle cx="84" cy="64" r="2.5" fill="#ffffff"/>
+            <!-- Dorsal fin -->
+            <path d="M130 37 Q150 20 165 40 Q150 45 130 45Z" fill="#2d2d44" stroke="#4a4e69" stroke-width="1"/>
+            <!-- Lure stem -->
+            <path d="M135 38 Q125 15 120 5" stroke="#7B7FA3" stroke-width="2.5" fill="none"/>
+            <!-- Lure glow -->
+            <circle cx="120" cy="5" r="8" fill="#00E5FF" opacity="0.3">
+              <animate attributeName="r" values="8;14;8" dur="1.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.3;0.7;0.3" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="120" cy="5" r="5" fill="#00E5FF" opacity="0.85"/>
+            <!-- Tail fin -->
+            <path d="M168 65 Q195 45 200 75 Q190 90 168 85Z" fill="#1a1a2e" stroke="#4a4e69" stroke-width="1.5"/>
+            <!-- Pectoral fins -->
+            <path d="M100 95 Q90 115 80 110 Q90 100 100 95Z" fill="#2d2d44" stroke="#4a4e69" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="creature-info">
+          <h3>Anglerfish</h3>
+          <p>The abyss's iconic hunter. A bioluminescent lure dangles from its forehead like a lantern, drawing curious prey into needle-sharp jaws in the permanent dark.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Floating bioluminescent particles -->
+    <div class="bio-particles" id="bioParticles"></div>
+  </section>
+
+  <!-- ZONE 4: ABYSSAL ZONE -->
+  <section class="zone zone-abyssal" id="abyssal">
+    <div class="zone-bg-overlay"></div>
+    <div class="zone-content">
+      <div class="zone-header">
+        <span class="zone-depth-tag">4,000 — 6,000 m</span>
+        <h2 class="zone-title">Abyssal Zone</h2>
+        <p class="zone-subtitle">Abyssopelagic</p>
+      </div>
+      <div class="zone-body">
+        <p class="zone-desc">The vast flat plains of the deep seafloor. Pressure here is 600 times that at the surface. A silent world of slow rain — marine snow drifting down like frozen time.</p>
+        <div class="zone-stats">
+          <div class="stat">
+            <span class="stat-value">6,000m</span>
+            <span class="stat-label">Zone boundary</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">1°C</span>
+            <span class="stat-label">Temperature</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">600 atm</span>
+            <span class="stat-label">Pressure</span>
+          </div>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-svg" id="cucumberSvg">
+          <svg viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sea cucumber body -->
+            <ellipse cx="110" cy="60" rx="85" ry="28" fill="#8B4513" opacity="0.85"/>
+            <!-- Texture bumps -->
+            <circle cx="55" cy="52" r="5" fill="#6B3410" opacity="0.7"/>
+            <circle cx="75" cy="46" r="6" fill="#6B3410" opacity="0.6"/>
+            <circle cx="95" cy="43" r="5" fill="#6B3410" opacity="0.7"/>
+            <circle cx="115" cy="43" r="6" fill="#6B3410" opacity="0.6"/>
+            <circle cx="135" cy="46" r="5" fill="#6B3410" opacity="0.7"/>
+            <circle cx="155" cy="52" r="6" fill="#6B3410" opacity="0.6"/>
+            <circle cx="65" cy="68" r="4" fill="#6B3410" opacity="0.6"/>
+            <circle cx="85" cy="73" r="5" fill="#6B3410" opacity="0.7"/>
+            <circle cx="105" cy="75" r="4" fill="#6B3410" opacity="0.6"/>
+            <circle cx="125" cy="73" r="5" fill="#6B3410" opacity="0.7"/>
+            <circle cx="145" cy="68" r="4" fill="#6B3410" opacity="0.6"/>
+            <!-- Tentacles at mouth end -->
+            <path d="M28 58 Q15 45 20 35 Q30 42 28 58Z" fill="#A0522D" opacity="0.9"/>
+            <path d="M28 62 Q12 62 15 72 Q25 68 28 62Z" fill="#A0522D" opacity="0.9"/>
+            <path d="M30 55 Q18 38 28 30 Q35 40 30 55Z" fill="#A0522D" opacity="0.8"/>
+            <!-- Marine snow -->
+            <circle cx="40" cy="20" r="2" fill="white" opacity="0.4"/>
+            <circle cx="80" cy="10" r="1.5" fill="white" opacity="0.3"/>
+            <circle cx="150" cy="15" r="2" fill="white" opacity="0.4"/>
+            <circle cx="190" cy="25" r="1.5" fill="white" opacity="0.35"/>
+            <circle cx="110" cy="8" r="1" fill="white" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="creature-info">
+          <h3>Sea Cucumber</h3>
+          <p>Slow vacuum cleaners of the seafloor. They ingest sediment, extract nutrients from marine snow, and expel cleaned sand — vital recyclers of the abyss's nutrient economy.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Marine snow -->
+    <div class="marine-snow" id="marineSnow"></div>
+  </section>
+
+  <!-- ZONE 5: HADAL ZONE -->
+  <section class="zone zone-hadal" id="hadal">
+    <div class="zone-bg-overlay"></div>
+    <div class="zone-content">
+      <div class="zone-header">
+        <span class="zone-depth-tag">6,000 — 11,000 m</span>
+        <h2 class="zone-title">Hadal Zone</h2>
+        <p class="zone-subtitle">Trenches &amp; Ultra-deep</p>
+      </div>
+      <div class="zone-body">
+        <p class="zone-desc">The ocean trenches. The Mariana Trench's Challenger Deep reaches 10,994 meters — if Everest were dropped in, it would be submerged under more than a mile of water.</p>
+        <div class="zone-stats">
+          <div class="stat">
+            <span class="stat-value">10,994m</span>
+            <span class="stat-label">Challenger Deep</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">2°C</span>
+            <span class="stat-label">Temperature</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">1,100 atm</span>
+            <span class="stat-label">Pressure</span>
+          </div>
+        </div>
+      </div>
+      <div class="creature-card">
+        <div class="creature-svg" id="amphipodSvg">
+          <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+            <!-- Amphipod body segments -->
+            <ellipse cx="95" cy="55" rx="60" ry="20" fill="#B0C4DE" opacity="0.8"/>
+            <!-- Segments -->
+            <line x1="55" y1="38" x2="55" y2="72" stroke="#8FAAC8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="70" y1="36" x2="70" y2="74" stroke="#8FAAC8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="85" y1="35" x2="85" y2="75" stroke="#8FAAC8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="100" y1="35" x2="100" y2="75" stroke="#8FAAC8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="115" y1="36" x2="115" y2="74" stroke="#8FAAC8" stroke-width="1.5" opacity="0.6"/>
+            <line x1="130" y1="38" x2="130" y2="72" stroke="#8FAAC8" stroke-width="1.5" opacity="0.6"/>
+            <!-- Head -->
+            <ellipse cx="152" cy="55" rx="22" ry="18" fill="#C8D8E8" opacity="0.9"/>
+            <!-- Eyes -->
+            <circle cx="160" cy="50" r="4" fill="#4a4e69"/>
+            <circle cx="160" cy="60" r="4" fill="#4a4e69"/>
+            <!-- Antennae -->
+            <path d="M168 48 Q185 35 195 28" stroke="#8FAAC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M168 52 Q190 45 205 42" stroke="#8FAAC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M168 58 Q190 65 205 68" stroke="#8FAAC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M168 62 Q185 75 195 82" stroke="#8FAAC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Legs -->
+            <path d="M60 72 Q55 85 50 90" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M75 74 Q72 87 68 92" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M90 75 Q88 88 85 93" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M105 75 Q103 88 100 93" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M120 74 Q118 87 115 92" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M60 38 Q55 25 50 20" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M75 36 Q72 23 68 18" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <path d="M90 35 Q88 22 85 17" stroke="#8FAAC8" stroke-width="2" fill="none"/>
+            <!-- Tail fan -->
+            <path d="M35 55 Q15 40 10 55 Q15 65 35 55Z" fill="#B0C4DE" opacity="0.8"/>
+            <path d="M35 55 Q12 50 8 60 Q15 70 35 55Z" fill="#A0B4CE" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="creature-info">
+          <h3>Giant Hadal Amphipod</h3>
+          <p>Crustaceans that thrive at 11,000 meters. They survive pressures that would crush any conventional submarine, feeding on organic matter that drifts down from the sunlit world far above.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Trench crack effect -->
+    <div class="trench-lines"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">ABYSSAL</div>
+      <p class="footer-tagline">The ocean holds more history than all libraries combined.</p>
+      <div class="footer-data">
+        <span>Ocean covers 71% of Earth's surface</span>
+        <span class="sep">·</span>
+        <span>Average depth: 3,688 m</span>
+        <span class="sep">·</span>
+        <span>Deepest point: 10,994 m</span>
+      </div>
+      <p class="footer-copy">© 2025 Abyssal Exploration Project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
